@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración | Ópera en escena</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    {% include "menu.html" %}
+
+    <main class="admin-main">
+        <p class="admin-eyebrow">Gestión del catálogo</p>
+        <h1 class="admin-title">Panel de administración</h1>
+        <p class="admin-lead">Elige qué quieres gestionar en la web de ópera.</p>
+
+        <section class="admin-dashboard-grid" aria-label="Acciones de administración">
+            <article class="admin-dashboard-card">
+                <span class="card-index">01</span>
+                <h2>Gestionar funciones</h2>
+                <p>Consulta las funciones publicadas y registra nuevas óperas.</p>
+                <a class="admin-button secondary" href="/listar-conciertos">Gestionar funciones</a>
+            </article>
+            <article class="admin-dashboard-card">
+                <span class="card-index">02</span>
+                <h2>Gestionar reservas</h2>
+                <p>Revisa quién se ha apuntado a cada función.</p>
+                <a class="admin-button secondary" href="/listar-reservas">Gestionar reservas</a>
+            </article>
+        </section>
+    </main>
+
+    <footer class="admin-footer">Ópera en escena · Administración</footer>
+</body>
+</html>

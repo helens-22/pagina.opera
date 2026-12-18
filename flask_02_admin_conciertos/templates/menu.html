@@ -1,0 +1,14 @@
+<header class="admin-header">
+    <div class="admin-header-inner">
+        <a class="admin-brand" href="/admin">
+            <span class="admin-brand-mark" aria-hidden="true">O</span>
+            <span class="admin-brand-name">Ópera <span>en escena</span></span>
+        </a>
+        <nav class="admin-nav" aria-label="Navegación de administración">
+            <a href="/admin" class="{% if request.path == '/admin' %}active{% endif %}">Inicio</a>
+            <a href="/listar-conciertos" class="{% if request.path == '/listar-conciertos' or request.path == '/registrar-concierto' or request.path.startswith('/editar-concierto/') %}active{% endif %}">Gestionar funciones</a>
+            <a href="/listar-reservas" class="{% if request.path == '/listar-reservas' or request.path.startswith('/editar-reserva/') %}active{% endif %}">Gestionar reservas</a>
+        </nav>
+        <a class="admin-public-link" href="http://localhost:4200/conciertos">← Volver a la página pública</a>
+    </div>
+</header>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funciones | Administración de Ópera en escena</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    {% include "menu.html" %}
+
+    <main class="admin-main">
+        <div class="admin-page-heading">
+            <div class="admin-page-heading-copy">
+                <p class="admin-eyebrow">Catálogo</p>
+                <h1 class="admin-title">Funciones de ópera</h1>
+                <p class="admin-lead">Consulta los detalles de las funciones publicadas.</p>
+            </div>
+            <a class="admin-button" href="/registrar-concierto">+ Registrar función</a>
+        </div>
+
+        {% if data %}
+            <section class="admin-event-grid" aria-label="Funciones registradas">
+                {% for c in data %}
+                    <article class="admin-event-card">
+                        <img
+                            class="admin-event-poster"
+                            src="{{ url_for('static', filename='imagenes/' ~ c.id ~ '.jpg') }}"
+                            onerror="this.onerror=null; this.src='{{ url_for('static', filename='imagen_por_defecto/sin_imagen.jpg') }}';"
+                            alt="Cartel de {{ c.titulo_opera }}"
+                        >
+                        <div class="admin-event-body">
+                            <p class="admin-event-composer">{{ c.compositor }}</p>
+                            <h2>{{ c.titulo_opera }}</h2>
+                            <p class="admin-event-meta">
+                                {{ c.recinto }} · {{ c.ciudad }}<br>
+                                {{ c.fecha|fecha_es }}<br>
+                                {{ c.precio_entrada }} €
+                            </p>
+                            <span class="admin-status">{{ c.estado }}</span>
+                            <div class="admin-card-actions">
+                                <a class="admin-button secondary" href="{{ url_for('editar_concierto', id_concierto=c.id) }}">Editar</a>
+                                <form action="{{ url_for('eliminar_concierto', id_concierto=c.id) }}" method="POST"
+                                      onsubmit="return confirm('¿Borrar esta función y sus reservas asociadas?');">
+                                    <button class="admin-button danger" type="submit">Borrar</button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </section>
+        {% else %}
+            <p class="admin-empty">Todavía no hay funciones registradas.</p>
+        {% endif %}
+    </main>
+
+    <footer class="admin-footer">Ópera en escena · Administración</footer>
+</body>
+</html>

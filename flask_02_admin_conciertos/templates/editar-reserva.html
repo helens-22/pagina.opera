@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar reserva | Administración de Ópera en escena</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    {% include "menu.html" %}
+
+    <main class="admin-main">
+        <div class="admin-page-heading">
+            <div class="admin-page-heading-copy">
+                <p class="admin-eyebrow">Reservas</p>
+                <h1 class="admin-title">Editar reserva</h1>
+                <p class="admin-lead">Modifica los datos de contacto o cambia la función reservada.</p>
+            </div>
+        </div>
+
+        <section class="admin-panel">
+            {% if error %}<p class="admin-alert" role="alert">{{ error }}</p>{% endif %}
+
+            <form class="admin-form" action="{{ url_for('editar_reserva', id_reserva=reserva.id) }}" method="POST">
+                <div class="admin-field full">
+                    <label for="id_concierto">Función de ópera *</label>
+                    <select id="id_concierto" name="id_concierto" required>
+                        {% for funcion in funciones %}
+                            <option value="{{ funcion.id }}" {% if funcion.id == reserva.id_concierto|int %}selected{% endif %}>
+                                {{ funcion.titulo_opera }} · {{ funcion.recinto }} · {{ funcion.fecha|fecha_es }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="admin-field">
+                    <label for="nombre">Nombre *</label>
+                    <input type="text" id="nombre" name="nombre" value="{{ reserva.nombre }}" minlength="2" maxlength="50" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ '-]{2,50}" required>
+                </div>
+                <div class="admin-field">
+                    <label for="apellidos">Apellidos *</label>
+                    <input type="text" id="apellidos" name="apellidos" value="{{ reserva.apellidos }}" minlength="2" maxlength="50" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ '-]{2,50}" required>
+                </div>
+                <div class="admin-field">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" value="{{ reserva.email }}" maxlength="120" required>
+                </div>
+                <div class="admin-field">
+                    <label for="telefono">Teléfono *</label>
+                    <input type="tel" id="telefono" name="telefono" value="{{ reserva.telefono }}" maxlength="20" pattern="[0-9+() -]{6,20}" required>
+                </div>
+                <div class="admin-field">
+                    <label for="numero_entradas">Número de entradas *</label>
+                    <input type="number" id="numero_entradas" name="numero_entradas" value="{{ reserva.numero_entradas }}" min="1" max="6" step="1" required>
+                </div>
+                <div class="admin-field">
+                    <label for="ciudad">Ciudad *</label>
+                    <input type="text" id="ciudad" name="ciudad" value="{{ reserva.ciudad }}" minlength="2" maxlength="60" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ '-]{2,60}" required>
+                </div>
+                <div class="admin-field">
+                    <label for="codigo_postal">Código postal *</label>
+                    <input type="text" id="codigo_postal" name="codigo_postal" value="{{ reserva.codigo_postal }}" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required>
+                </div>
+                <div class="admin-field">
+                    <label for="tipo_entrada">Tipo de entrada *</label>
+                    <select id="tipo_entrada" name="tipo_entrada" required>
+                        <option value="General" {% if reserva.tipo_entrada == 'General' %}selected{% endif %}>General</option>
+                        <option value="Reducida" {% if reserva.tipo_entrada == 'Reducida' %}selected{% endif %}>Reducida</option>
+                        <option value="Estudiante" {% if reserva.tipo_entrada == 'Estudiante' %}selected{% endif %}>Estudiante</option>
+                    </select>
+                </div>
+                <div class="admin-form-actions">
+                    <a class="admin-button secondary" href="/listar-reservas">Cancelar</a>
+                    <button class="admin-button" type="submit">Guardar cambios</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="admin-footer">Ópera en escena · Administración</footer>
+</body>
+</html>

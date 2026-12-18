@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar función | Administración de Ópera en escena</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    {% include "menu.html" %}
+
+    <main class="admin-main">
+        <div class="admin-page-heading">
+            <div class="admin-page-heading-copy">
+                <p class="admin-eyebrow">Catálogo</p>
+                <h1 class="admin-title">Editar función</h1>
+                <p class="admin-lead">Actualiza los datos de {{ funcion.titulo_opera }}.</p>
+            </div>
+        </div>
+
+        <section class="admin-panel">
+            {% if error %}<p class="admin-alert" role="alert">{{ error }}</p>{% endif %}
+
+            <form class="admin-form" action="{{ url_for('editar_concierto', id_concierto=funcion.id) }}" method="POST" enctype="multipart/form-data">
+                <div class="admin-field full">
+                    <label for="portada">Cambiar cartel (opcional)</label>
+                    <input type="file" id="portada" name="portada" accept="image/*">
+                    <small>Si no seleccionas otra imagen, se conservará el cartel actual.</small>
+                </div>
+                <div class="admin-field">
+                    <label for="titulo_opera">Título de la ópera *</label>
+                    <input type="text" id="titulo_opera" name="titulo_opera" value="{{ funcion.titulo_opera }}" required>
+                </div>
+                <div class="admin-field">
+                    <label for="compositor">Compositor *</label>
+                    <input type="text" id="compositor" name="compositor" value="{{ funcion.compositor }}" required>
+                </div>
+                <div class="admin-field">
+                    <label for="director">Director/a</label>
+                    <input type="text" id="director" name="director" value="{{ funcion.director or '' }}">
+                </div>
+                <div class="admin-field">
+                    <label for="reparto_principal">Reparto principal</label>
+                    <textarea id="reparto_principal" name="reparto_principal" rows="3">{{ funcion.reparto_principal or '' }}</textarea>
+                </div>
+                <div class="admin-field">
+                    <label for="recinto">Teatro *</label>
+                    <input type="text" id="recinto" name="recinto" value="{{ funcion.recinto }}" required>
+                </div>
+                <div class="admin-field">
+                    <label for="ciudad">Ciudad *</label>
+                    <input type="text" id="ciudad" name="ciudad" value="{{ funcion.ciudad }}" required>
+                </div>
+                <div class="admin-field">
+                    <label for="fecha">Fecha y hora *</label>
+                    <input type="datetime-local" id="fecha" name="fecha" value="{{ funcion.fecha }}" required>
+                </div>
+                <div class="admin-field">
+                    <label for="precio_entrada">Precio de entrada (€)</label>
+                    <input type="number" id="precio_entrada" name="precio_entrada" value="{{ funcion.precio_entrada or '' }}" step="0.01" min="0">
+                </div>
+                <div class="admin-field">
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="Programada" {% if funcion.estado == 'Programada' %}selected{% endif %}>Programada</option>
+                        <option value="Agotada" {% if funcion.estado == 'Agotada' %}selected{% endif %}>Agotada</option>
+                        <option value="Cancelada" {% if funcion.estado == 'Cancelada' %}selected{% endif %}>Cancelada</option>
+                    </select>
+                </div>
+                <div class="admin-field full">
+                    <label for="descripcion">Descripción</label>
+                    <textarea id="descripcion" name="descripcion" rows="4">{{ funcion.descripcion or '' }}</textarea>
+                </div>
+                <div class="admin-form-actions">
+                    <a class="admin-button secondary" href="/listar-conciertos">Cancelar</a>
+                    <button class="admin-button" type="submit">Guardar cambios</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="admin-footer">Ópera en escena · Administración</footer>
+</body>
+</html>

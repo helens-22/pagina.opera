@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas | Administración de Ópera en escena</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    {% include "menu.html" %}
+
+    <main class="admin-main admin-reservations-main">
+        <div class="admin-page-heading">
+            <div class="admin-page-heading-copy">
+                <p class="admin-eyebrow">Público</p>
+                <h1 class="admin-title">Reservas</h1>
+                <p class="admin-lead">Personas apuntadas a las funciones de ópera.</p>
+            </div>
+        </div>
+
+        {% if reservas %}
+            <div class="admin-table-wrap admin-reservations-wrap">
+                <table class="admin-table admin-reservation-table">
+                    <thead>
+                        <tr>
+                            <th>Persona</th>
+                            <th>Contacto</th>
+                            <th>Entradas</th>
+                            <th>Localidad</th>
+                            <th>Función</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in reservas %}
+                            <tr>
+                                <td data-label="Persona"><strong>{{ r.nombre }} {{ r.apellidos }}</strong></td>
+                                <td data-label="Contacto" class="reservation-contact">
+                                    <span>{{ r.email }}</span>
+                                    <span>{{ r.telefono }}</span>
+                                </td>
+                                <td data-label="Entradas">
+                                    <strong>{{ r.numero_entradas }}</strong>
+                                    <span class="reservation-secondary">{{ r.tipo_entrada }}</span>
+                                </td>
+                                <td data-label="Localidad">
+                                    <strong>{{ r.ciudad_reserva }}</strong>
+                                    <span class="reservation-secondary">CP {{ r.codigo_postal }}</span>
+                                </td>
+                                <td data-label="Función">
+                                    <strong class="admin-reservation-opera">{{ r.titulo_opera }}</strong>
+                                    <span class="reservation-secondary">{{ r.recinto }}, {{ r.ciudad }}</span>
+                                    <span class="reservation-secondary">{{ r.fecha|fecha_es }}</span>
+                                </td>
+                                <td class="reservation-actions" data-label="Acciones">
+                                    <div class="admin-row-actions">
+                                        <a class="admin-button secondary" href="{{ url_for('editar_reserva', id_reserva=r.id) }}">Editar</a>
+                                        <form action="{{ url_for('eliminar_reserva', id_reserva=r.id) }}" method="POST"
+                                              onsubmit="return confirm('¿Borrar esta reserva?');">
+                                            <button class="admin-button danger" type="submit">Borrar</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="admin-empty">Todavía no hay reservas registradas.</p>
+        {% endif %}
+    </main>
+
+    <footer class="admin-footer">Ópera en escena · Administración</footer>
+</body>
+</html>
