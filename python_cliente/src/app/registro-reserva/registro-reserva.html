@@ -1,0 +1,45 @@
+<section class="booking-page">
+  <button class="back-link" type="button" (click)="volver()">← Volver a los detalles</button>
+
+  <div class="booking-card">
+    <p class="booking-eyebrow">Reserva de plaza</p>
+    <h1>Déjanos tus datos</h1>
+      <p class="booking-intro">Completa los ocho campos para registrar tu reserva.</p>
+
+    @if (error) {
+      <p class="booking-error" role="alert">{{ error }}</p>
+    }
+
+    <form (ngSubmit)="registrarReserva()">
+      <label for="nombre">Nombre *</label>
+      <input id="nombre" name="nombre" type="text" [(ngModel)]="reserva.nombre" required minlength="2" maxlength="50" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ '-]{2,50}" title="Escribe entre 2 y 50 letras" autocomplete="given-name">
+
+      <label for="apellidos">Apellidos *</label>
+      <input id="apellidos" name="apellidos" type="text" [(ngModel)]="reserva.apellidos" required minlength="2" maxlength="50" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ '-]{2,50}" title="Escribe entre 2 y 50 letras" autocomplete="family-name">
+
+      <label for="email">Correo electrónico *</label>
+      <input id="email" name="email" type="email" [(ngModel)]="reserva.email" required maxlength="120" autocomplete="email">
+
+      <label for="telefono">Teléfono *</label>
+      <input id="telefono" name="telefono" type="tel" [(ngModel)]="reserva.telefono" required maxlength="20" pattern="[0-9+() -]{6,20}" title="Introduce un teléfono de 6 a 20 caracteres" autocomplete="tel">
+
+      <label for="numero_entradas">Número de entradas *</label>
+      <input id="numero_entradas" name="numero_entradas" type="number" [(ngModel)]="reserva.numero_entradas" required min="1" max="6" step="1">
+
+      <label for="ciudad">Ciudad *</label>
+      <input id="ciudad" name="ciudad" type="text" [(ngModel)]="reserva.ciudad" required minlength="2" maxlength="60" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ '-]{2,60}" title="Escribe una ciudad de 2 a 60 letras" autocomplete="address-level2">
+
+      <label for="codigo_postal">Código postal *</label>
+      <input id="codigo_postal" name="codigo_postal" type="text" [(ngModel)]="reserva.codigo_postal" required inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="El código postal debe tener 5 números" autocomplete="postal-code">
+
+      <label for="tipo_entrada">Tipo de entrada *</label>
+      <select id="tipo_entrada" name="tipo_entrada" [(ngModel)]="reserva.tipo_entrada" required>
+        <option value="General">General</option>
+        <option value="Reducida">Reducida</option>
+        <option value="Estudiante">Estudiante</option>
+      </select>
+
+      <button class="submit-booking" type="submit">Confirmar reserva</button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+.detail-page { padding: 48px 0 32px; }
+.back-to-list { margin: 0 0 22px; padding: 0; border: 0; background: transparent; color: var(--wine); cursor: pointer; font: inherit; font-size: 13px; }
+.back-to-list:hover { color: var(--wine-dark); text-decoration: underline; }
+.eyebrow { margin: 0 0 15px; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .17em; text-align: center; text-transform: uppercase; }
+.detail-card { display: grid; grid-template-columns: minmax(240px, .82fr) 1.18fr; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--card); box-shadow: 0 12px 36px rgba(49, 37, 29, .07); }
+.detail-poster { min-height: 480px; background: #e8e0d6; }
+.detail-poster img { width: 100%; height: 100%; min-height: 480px; display: block; object-fit: cover; }
+.detail-copy { padding: clamp(24px, 4vw, 48px); }
+.detail-status { display: inline-block; padding: 6px 10px; border-radius: 20px; background: #f2e9e3; color: var(--wine); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.detail-composer { margin: 24px 0 5px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.detail-copy h1 { margin: 0; color: var(--wine-dark); font: 600 clamp(34px, 4vw, 50px)/1.12 Georgia, 'Times New Roman', serif; }
+.detail-description { margin: 16px 0 24px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.facts { margin: 0; border-top: 1px solid var(--line); }
+.facts div { display: grid; grid-template-columns: 130px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--muted); font-size: 12px; }
+.facts dd { margin: 0; font-size: 13px; font-weight: 600; }
+.detail-action { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 25px; color: var(--muted); font-size: 12px; }
+.detail-action strong { color: var(--wine); font-size: 18px; }
+.detail-action button { padding: 12px 18px; border: 1px solid var(--wine); border-radius: 4px; background: var(--wine); color: white; cursor: pointer; font-size: 12px; font-weight: 700; transition: background .2s ease; }
+.detail-action button:hover { border-color: var(--wine-dark); background: var(--wine-dark); }
+
+@media (max-width: 700px) {
+  .detail-page { padding-top: 32px; }
+  .detail-card { grid-template-columns: 1fr; }
+  .detail-poster, .detail-poster img { min-height: 260px; max-height: 320px; }
+  .facts div { grid-template-columns: 110px 1fr; }
+}
+@media (max-width: 420px) {
+  .detail-action { align-items: flex-start; flex-direction: column; }
+}

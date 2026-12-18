@@ -1,0 +1,30 @@
+<section class="detail-page">
+  <button class="back-to-list" type="button" (click)="volver()">← Volver a las funciones</button>
+  <p class="eyebrow">La función</p>
+  <div class="detail-card">
+    <div class="detail-poster">
+      <img
+        src="/server/static/imagenes/{{ concierto().id }}.jpg"
+        (error)="$event.target.src = '/server/static/imagen_por_defecto/sin_imagen.jpg'"
+        alt="Cartel de {{ concierto().titulo_opera }}"
+      >
+    </div>
+    <div class="detail-copy">
+      <span class="detail-status">{{ concierto().estado }}</span>
+      <p class="detail-composer">{{ concierto().compositor }}</p>
+      <h1>{{ concierto().titulo_opera }}</h1>
+      <p class="detail-description">{{ concierto().descripcion }}</p>
+      <dl class="facts">
+        <div><dt>Teatro</dt><dd>{{ concierto().recinto }}</dd></div>
+        <div><dt>Ciudad</dt><dd>{{ concierto().ciudad }}</dd></div>
+        <div><dt>Fecha y hora</dt><dd>{{ concierto().fecha | fechaOpera }}</dd></div>
+        <div><dt>Dirección</dt><dd>{{ concierto().director }}</dd></div>
+        <div><dt>Reparto principal</dt><dd>{{ concierto().reparto_principal }}</dd></div>
+      </dl>
+      <div class="detail-action">
+        <span>Entradas desde <strong>{{ concierto().precio_entrada }} €</strong></span>
+        <button type="button" (click)="registrarReserva(concierto().id)">Reservar plaza</button>
+      </div>
+    </div>
+  </div>
+</section>

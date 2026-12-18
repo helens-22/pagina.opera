@@ -1,0 +1,15 @@
+.booking-page { max-width: 650px; margin: 0 auto; padding: 34px 0 48px; }
+.back-link { padding: 0; border: 0; background: none; color: var(--wine); cursor: pointer; font-size: 13px; }
+.booking-card { margin-top: 20px; padding: clamp(24px, 5vw, 42px); border: 1px solid var(--line); border-radius: 9px; background: var(--card); box-shadow: 0 12px 36px rgba(49, 37, 29, .06); }
+.booking-eyebrow { margin: 0 0 8px; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.booking-card h1 { margin: 0; color: var(--wine-dark); font: 600 34px Georgia, 'Times New Roman', serif; }
+.booking-intro { margin: 10px 0 25px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.booking-card form { display: grid; gap: 9px; }
+.booking-card label { margin-top: 8px; color: var(--ink); font-size: 12px; font-weight: 600; }
+.booking-card input, .booking-card select { width: 100%; padding: 12px 13px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); font: inherit; outline: none; }
+.booking-card input:focus, .booking-card select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(180, 147, 92, .13); }
+.submit-booking { margin-top: 16px; padding: 13px 18px; border: 1px solid var(--wine); border-radius: 4px; background: var(--wine); color: #fff; cursor: pointer; font-size: 13px; font-weight: 700; }
+.submit-booking:hover { border-color: var(--wine-dark); background: var(--wine-dark); }
+.booking-error { margin: 0 0 14px; padding: 11px 13px; border-radius: 4px; background: #f8e9e7; color: #8b2f27; font-size: 13px; }
+
+@media (max-width: 600px) { .booking-page { padding-top: 24px; } }

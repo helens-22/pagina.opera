@@ -1,0 +1,47 @@
+:host { display: block; }
+
+.app-shell {
+  width: min(1120px, calc(100% - 48px));
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.brand-mark {
+  width: 38px; height: 38px; display: grid; place-items: center;
+  border: 1px solid var(--gold); border-radius: 50%; color: var(--wine);
+  font: 600 22px Georgia, 'Times New Roman', serif;
+}
+.brand-name { font: 600 17px Georgia, 'Times New Roman', serif; letter-spacing: .02em; }
+.brand-name span { color: var(--wine); }
+.admin-link {
+  padding: 10px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  color: var(--wine);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .035em;
+  transition: background .2s ease, color .2s ease;
+}
+.admin-link:hover, .admin-link:focus-visible { background: var(--wine); color: #fff; }
+.header-note { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.site-footer { margin-top: auto; padding: 28px 0 22px; color: var(--muted); text-align: center; font-size: 12px; }
+
+@media (max-width: 600px) {
+  .app-shell { width: min(100% - 32px, 1120px); }
+  .site-header { min-height: 70px; }
+  .header-note { font-size: 10px; letter-spacing: .04em; }
+  .admin-link { padding: 8px 9px; font-size: 10px; }
+}

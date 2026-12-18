@@ -1,0 +1,15 @@
+<main class="app-shell">
+  <header class="site-header">
+    <a class="brand" routerLink="/conciertos" aria-label="Ópera en escena, inicio">
+      <span class="brand-mark" aria-hidden="true">O</span>
+      <span class="brand-name">Ópera <span>en escena</span></span>
+    </a>
+    @if (router.url === '/conciertos') {
+      <a class="admin-link" href="http://127.0.0.1:5001/admin">Acceso a la administración</a>
+    }
+    <span class="header-note">Una noche para recordar</span>
+  </header>
+  <router-outlet></router-outlet>
+
+  <footer class="site-footer">La emoción de la ópera, cerca de ti</footer>
+</main>

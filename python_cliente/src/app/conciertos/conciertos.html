@@ -1,0 +1,34 @@
+<section class="catalogue">
+  <div class="section-heading">
+    <h2>Próximas funciones</h2>
+    <span>{{ conciertos().length }} funciones</span>
+  </div>
+
+  <div class="opera-grid">
+    @for (c of conciertos(); track c.id) {
+      <article class="opera-card">
+        <div class="poster-wrap">
+          <img
+            class="portada-listado"
+            src="/server/static/imagenes/{{ c.id }}.jpg"
+            (error)="$event.target.src = '/server/static/imagen_por_defecto/sin_imagen.jpg'"
+            alt="Cartel de {{ c.titulo_opera }}"
+          >
+          <span class="status-pill">{{ c.estado || 'Programada' }}</span>
+        </div>
+        <div class="card-content">
+          <p class="composer">{{ c.compositor }}</p>
+          <h3>{{ c.titulo_opera }}</h3>
+          <p class="venue">{{ c.recinto }} <span>·</span> {{ c.ciudad }}</p>
+          <div class="card-bottom">
+            <span class="date">{{ c.fecha | fechaOpera }}</span>
+            <span class="price">{{ c.precio_entrada }} €</span>
+          </div>
+          <button class="details-link" type="button" (click)="mostrarDetalles(c)">
+            Ver detalles <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+</section>
